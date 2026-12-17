@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "openaip",
+      "front_man": "openaip_guide",
+      "aliases": [
+        "openaip",
+        "openaip_guide"
+      ],
+      "url": "openaip"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

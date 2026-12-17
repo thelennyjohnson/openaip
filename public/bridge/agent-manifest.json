@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "openaip"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}
