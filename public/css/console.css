@@ -1,0 +1,34 @@
+main{padding-top:28px;padding-bottom:96px;min-height:50vh}
+.start{max-width:640px;margin:48px auto}.start h1{font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:16px}
+h2{font-size:1.7rem;margin-bottom:12px}h3{margin:28px 0 10px;font-size:1.1rem}
+label{display:block;font-weight:600;margin:16px 0 6px;font-size:.93rem}
+input,select,textarea{font:inherit;width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:4px;background:#fff;color:var(--ink)}
+textarea{min-height:120px;font:13px ui-monospace,monospace}input[type=checkbox]{width:auto;margin-right:8px}
+button.btn{font:inherit;font-weight:600;cursor:pointer}button.btn:disabled{opacity:.6;cursor:wait}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}.row .btn{padding:9px 16px}.row input{flex:1;min-width:200px;width:auto}
+.msg{margin-top:14px;font-weight:500}.msg.err{color:#B00020}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:20px 0 28px}
+.tabs button{font:inherit;font-size:.93rem;background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;cursor:pointer;color:var(--muted);white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--navy);border-color:var(--ocean);font-weight:600}
+.scroll{overflow-x:auto}td input,td select{padding:6px 8px;font-size:.9rem}td{vertical-align:top}
+pre{background:var(--navy);color:#E6EBFF;padding:16px;border-radius:6px;overflow:auto;max-height:340px;font-size:.8rem;margin-top:8px}
+details{border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-top:10px}summary{cursor:pointer;font-weight:600}
+.ok{color:#087A45;font-weight:600}.no{color:#9A4D00;font-weight:600}.muted{color:var(--muted);font-size:.92rem}
+
+.fix{border:1.5px solid #0847F7;background:#F2F6FF;border-radius:10px;padding:18px 20px;margin-bottom:18px}.fix h3{margin:0 0 6px}.fix p{margin:0 0 12px;color:#44506F}
+
+/* Setup checklist, chat settings, payment settings, install */
+.setup-steps{list-style:none;padding:0;margin:20px 0}.setup-steps li{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
+.setup-steps li>div{flex:1;min-width:220px}.num{width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--navy);font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.nextbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}.nextbar .btn{padding:9px 16px}
+.two{display:grid;grid-template-columns:1fr 280px;gap:28px;align-items:start;margin:12px 0}@media(max-width:760px){.two{grid-template-columns:1fr}}
+label.choice{display:block;border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0;cursor:pointer}label.choice input{margin-right:8px}
+.problems{margin:14px 0;padding-left:20px;color:#B00020}
+.preview{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(6,16,43,.12);font:14px system-ui,sans-serif;background:#fff}
+.pv-head{color:#fff;padding:12px 14px;font-weight:600;display:flex;justify-content:space-between}.pv-body{padding:14px;min-height:110px;background:#fff}
+.pv-msg{background:#f6f8fa;border-radius:12px;padding:10px 12px;max-width:85%}.pv-input{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding:10px 12px;color:#59636e}
+.pv-input b{color:#fff;border-radius:6px;padding:4px 10px;font-weight:600}.pv-foot{text-align:center;font-size:12px;color:#59636e;padding:6px;border-top:1px solid var(--line)}
+input[type=radio]{width:auto;margin-right:8px}input[type=color]{width:72px;height:42px;padding:3px;cursor:pointer}
+label.choice{font-weight:400}label.choice strong{font-weight:600}
+
+.faq{border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0}textarea{width:100%;box-sizing:border-box;font:inherit}

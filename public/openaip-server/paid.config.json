@@ -1,0 +1,10 @@
+{
+  "items": [
+    {
+      "id": "sample",
+      "title": "Sample file",
+      "price": "$0.01",
+      "file": "private/sample.txt"
+    }
+  ]
+}

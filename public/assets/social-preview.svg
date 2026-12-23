@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1200" height="18" fill="#0847F7"/>
+  <g fill="#06102B" font-family="Inter,Arial,sans-serif">
+    <text x="90" y="220" font-size="76" font-weight="700">OpenAIP</text>
+    <text x="90" y="330" font-size="68" font-weight="700">Are you AI ready?</text>
+  </g>
+  <text x="94" y="396" fill="#3D486B" font-family="Inter,Arial,sans-serif" font-size="30">Open infrastructure for the agentic web.</text>
+  <rect x="820" y="120" width="300" height="300" rx="28" fill="#0847F7"/>
+  <path d="M970 168v48a48 48 0 1 1 0 96v60h-60v-24a48 48 0 1 0-96 0v84h120a72 72 0 0 0 72-72v-24a48 48 0 1 1 96 0v-72h-60a72 72 0 0 1-72-72z" fill="#FFFFFF"/>
+</svg>

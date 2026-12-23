@@ -1,0 +1,79 @@
+{
+  "brand": "OpenAIP Assistant",
+  "networks": [
+    {
+      "name": "openaip",
+      "front_man": "openaip_guide",
+      "hocon": "./openaip.network.json",
+      "description": "Make your website ready for AI agents: scan it, set your rights and record use of your work.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "How ready is my site for AI agents?",
+        "Scan example.com",
+        "Allow AI answers but not AI training",
+        "Pay me through your site"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "openaip",
+    "front_man": "openaip_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0847F7"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "openaip",
+        "front_man": "openaip_guide",
+        "aliases": [
+          "openaip",
+          "openaip_guide"
+        ],
+        "url": "openaip"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_state",
+      "scan_website",
+      "read_file",
+      "update_rights",
+      "sign_usage_receipt"
+    ]
+  }
+}

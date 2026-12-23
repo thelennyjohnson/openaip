@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "enabled": true,
+  "brand": "Astro",
+  "color": "#0847F7",
+  "greeting": "Hi, I'm Astro. Ask me what OpenAIP does and how to add it to your site.",
+  "poweredBy": false,
+  "logo": "/assets/img/logo.png",
+  "position": "right"
+}

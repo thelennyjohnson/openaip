@@ -1,0 +1,20 @@
+// End to end: real browser, real relay, local mock "provider". No key is ever typed in the browser.
+const http=require('http'),{chromium}=require('playwright'),{spawn}=require('child_process');
+const seen=[];let turn=0;
+const up=http.createServer((q,r)=>{let b='';q.on('data',d=>b+=d);q.on('end',()=>{const j=JSON.parse(b||'{}');seen.push({auth:q.headers.authorization,model:j.model,max:j.max_tokens,tools:!!j.tools});
+ const delta=turn++==0?{tool_calls:[{index:0,id:'c1',type:'function',function:{name:'website_get_site_state',arguments:'{}'}}]}:{content:'RELAY REPLY: no site scanned yet.'};
+ r.writeHead(200,{'content-type':'text/event-stream'});r.end(`data: ${JSON.stringify({choices:[{delta,index:0}]})}\n\ndata: [DONE]\n\n`)})}).listen(8098);
+const srv=spawn('node',['scripts/dev.mjs'],{env:{...process.env,PORT:'8099',OPENAIP_API_KEY:'sk-owner-secret',OPENAIP_MODEL:'owner-model',OPENAIP_UPSTREAM:'http://127.0.0.1:8098/v1',OPENAIP_MAX_TOKENS:'123'},stdio:'inherit'});
+(async()=>{await new Promise(r=>setTimeout(r,1200));
+const b=await chromium.launch(),p=await b.newPage({viewport:{width:1280,height:900}});const errs=[],out=[];
+p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>m.type()=='error'&&errs.push(m.text()));
+p.on('request',q=>{if(q.url().includes('/api/v1/'))out.push(q.method()+' '+q.url()+' auth='+(q.headers().authorization||'none'))});
+await p.route('**/agent-manifest.json',async r=>{const res=await r.fetch();const m=await res.json();m.llm_router={base_url:'http://127.0.0.1:8099/api/v1',publisher_funded:true,mock:false,byok_router:'https://api.otari.ai/api/v1'};r.fulfill({response:res,json:m})});
+await p.goto('http://127.0.0.1:8099/console.html');await p.waitForFunction(()=>window.__nsweb?.engine,null,{timeout:15000});
+await p.waitForTimeout(1000);console.log('status:',await p.textContent('#assistant-status').catch(()=>'?'));
+console.log('keybox visible:',await p.$eval('#ns-key',e=>!!e.offsetParent).catch(()=>'n/a'));
+await p.fill('#ns-input','How ready is my site?');await p.click('.ns-inputbar button:has-text("Send")');
+await p.waitForSelector('text=RELAY REPLY',{timeout:15000}).then(()=>console.log('GOT REPLY')).catch(()=>console.log('NO REPLY'));
+console.log(out);console.log(seen);console.log('errors',errs.slice(0,5));
+await p.locator('#assistant').screenshot({path:'/tmp/claude-0/relay.png'});
+await b.close();srv.kill();up.close()})();

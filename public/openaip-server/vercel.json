@@ -1,0 +1,11 @@
+{
+  "functions": {
+    "api/paid/*.mjs": {
+      "maxDuration": 30,
+      "includeFiles": "{paid.config.json,private/**}"
+    },
+    "api/mcp.mjs": {
+      "includeFiles": "access.json"
+    }
+  }
+}

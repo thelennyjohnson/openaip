@@ -1,0 +1,1 @@
+This is a sample paid file. Put the files you want to sell in this folder (small text, JSON or CSV files, up to 1 MB each) and list them in paid.config.json.
