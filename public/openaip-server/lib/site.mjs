@@ -177,7 +177,9 @@ export function makeMcpHandler({ root = process.cwd(), store = defaultStore, fet
     const reply = (result) => json({ jsonrpc: "2.0", id: msg.id, result });
     const fail = (code, message) => json({ jsonrpc: "2.0", id: msg.id, error: { code, message } });
     let cfg;
-    try { cfg = JSON.parse(await readFile(path.join(root, "access.json"), "utf8")); } catch { return fail(-32603, "This server has no content list yet."); }
+    // owner/access.json is this owner's own list. It is never copied into other people's downloads.
+    const load = (file) => readFile(path.join(root, file), "utf8").then(JSON.parse);
+    try { cfg = await load("owner/access.json").catch(() => load("access.json")); if (!cfg.site) throw new Error("empty"); } catch { return fail(-32603, "This server has no content list yet."); }
     if (msg.method === "initialize") return reply({ protocolVersion: msg.params?.protocolVersion || "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: `openaip ${new URL(cfg.site).host}`, version: "1.0.0" } });
     if (msg.method === "ping") return reply({});
     if (msg.method === "tools/list") return reply({ tools: TOOLS });

@@ -18,6 +18,7 @@
     "openaip-server/package.json",
     "openaip-server/paid.config.json",
     "openaip-server/private/sample.txt",
+    "openaip-server/public/index.html",
     "openaip-server/vercel.json",
     "openaip/chat.css",
     "openaip/chat.html",

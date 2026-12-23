@@ -83,16 +83,18 @@ pack("lib/traffic.js", read("public/js/core/traffic.js"));
 pack("lib/site.mjs", read("lib/site.mjs").replace("../public/js/core/traffic.js", "./traffic.js"));
 pack("api/track.mjs", 'import { makeTrackHandler } from "../lib/site.mjs";\nconst handler = makeTrackHandler();\nexport const POST = handler;\nexport const OPTIONS = handler;\n');
 pack("api/stats.mjs", 'import { makeStatsHandler } from "../lib/site.mjs";\nconst handler = makeStatsHandler();\nexport const GET = handler;\nexport const OPTIONS = handler;\n');
-pack("api/mcp.mjs", 'import { makeMcpHandler } from "../lib/site.mjs";\nconst handler = makeMcpHandler();\nexport const POST = handler;\nexport const OPTIONS = handler;\n');
+pack("api/mcp.mjs", 'import { fileURLToPath } from "node:url";\nimport { makeMcpHandler } from "../lib/site.mjs";\n// Naming the files here makes the host upload them with this function.\nexport const files = [new URL("../access.json", import.meta.url), new URL("../owner/access.json", import.meta.url)];\nconst handler = makeMcpHandler({ root: fileURLToPath(new URL("../", import.meta.url)) });\nexport const POST = handler;\nexport const OPTIONS = handler;\n');
 pack("api/chatlog.mjs", 'import { makeChatLogHandler } from "../lib/site.mjs";\nconst handler = makeChatLogHandler();\nexport const GET = handler;\nexport const POST = handler;\nexport const DELETE = handler;\nexport const OPTIONS = handler;\n');
 pack("access.json", JSON.stringify({ site: "", rights: {}, items: [] }, null, 2) + "\n");
 pack("paid.config.json", JSON.stringify({ items: [{ id: "sample", title: "Sample file", price: "$0.10", file: "private/sample.txt" }] }, null, 2) + "\n");
 pack("private/sample.txt", "This is a sample paid file. Put the files you want to sell in this folder (small text, JSON or CSV files, up to 1 MB each) and list them in paid.config.json.\n");
-pack("vercel.json", JSON.stringify({ functions: { "api/paid/*.mjs": { maxDuration: 30, includeFiles: "{paid.config.json,private/**}" }, "api/mcp.mjs": { includeFiles: "access.json" } } }, null, 2) + "\n");
+// With a public/ folder, the host serves only that folder as files. Without it, private/ could be opened without paying.
+pack("public/index.html", "<!doctype html><title>OpenAIP server</title><p>OpenAIP server is running.</p>\n");
+pack("vercel.json", JSON.stringify({ functions: { "api/paid/*.mjs": { maxDuration: 30, includeFiles: "{paid.config.json,private/**}" }, "api/mcp.mjs": { includeFiles: "{access.json,owner/**}" } } }, null, 2) + "\n");
 pack("README.txt", "OpenAIP server (owner-paid chat and payment gate). Deploy this folder to your own Vercel account.\nSee INSTALL-SERVER-WITH-AI.md in the download. Settings are in openaip.env.example. Never put a key in a file.\nChat: /api/v1/models and /api/v1/chat/completions. Gate: /api/paid/status and /api/paid/item?id=sample. Files you sell live in private/ and are listed in paid.config.json.\n");
 
 // The chat widget and its engine, listed so the console can add them to the ZIP it builds.
 const listFiles = (dir) => readdirSync(fileURLToPath(at(`public/${dir}`)), { recursive: true, withFileTypes: true })
   .filter((e) => e.isFile()).map((e) => `${dir}/${path.relative(fileURLToPath(at(`public/${dir}`)), path.join(e.parentPath, e.name)).split(path.sep).join("/")}`);
-const bundle = [...listFiles("openaip").filter((f) => f !== "openaip/bundle.json"), ...listFiles("runtime"), ...listFiles("openaip-server")].sort();
+const bundle = [...listFiles("openaip").filter((f) => f !== "openaip/bundle.json"), ...listFiles("runtime"), ...listFiles("openaip-server").filter((f) => !f.startsWith("openaip-server/owner/"))].sort();
 write("public/openaip/bundle.json", JSON.stringify({ files: bundle }, null, 2) + "\n");

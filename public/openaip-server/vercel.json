@@ -5,7 +5,7 @@
       "includeFiles": "{paid.config.json,private/**}"
     },
     "api/mcp.mjs": {
-      "includeFiles": "access.json"
+      "includeFiles": "{access.json,owner/**}"
     }
   }
 }

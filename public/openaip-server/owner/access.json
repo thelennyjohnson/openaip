@@ -1,0 +1,32 @@
+{
+  "site": "https://openaip.vercel.app",
+  "rights": {
+    "permitted": [
+      "search",
+      "ai-input",
+      "ai-index"
+    ],
+    "payment": "attribution",
+    "credit": "openaip.vercel.app"
+  },
+  "items": [
+    {
+      "id": "home",
+      "title": "OpenAIP home page",
+      "url": "https://openaip.vercel.app/",
+      "access": "free"
+    },
+    {
+      "id": "sample",
+      "title": "Sample file",
+      "access": "paid",
+      "price": "$0.10"
+    },
+    {
+      "id": "dashboard",
+      "title": "Dashboard",
+      "url": "https://openaip.vercel.app/console.html",
+      "access": "blocked"
+    }
+  ]
+}
