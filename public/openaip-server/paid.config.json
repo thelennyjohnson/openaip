@@ -3,7 +3,7 @@
     {
       "id": "sample",
       "title": "Sample file",
-      "price": "$0.01",
+      "price": "$0.10",
       "file": "private/sample.txt"
     }
   ]
