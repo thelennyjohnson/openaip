@@ -61,7 +61,9 @@ export function makeItemHandler({ root, env = process.env, signerFactory = viemF
 export function makeStatusHandler({ root, env = process.env }) {
   return async () => {
     const cfg = gateConfig(env);
-    const items = cfg.ready ? [...(await loadCatalog(root).catch(() => new Map())).values()].map(({ id, title, price }) => ({ id, title, price })) : [];
-    return json({ openaip: "gate", ready: cfg.ready, network: cfg.network, networkName: NETWORKS[cfg.network]?.name || "unsupported", payTo: cfg.ready ? cfg.payTo : "", items });
+    let problem = ""; // the file system's error code only, so no paths are shown
+    const catalog = cfg.ready ? await loadCatalog(root).catch((error) => { problem = `Could not read paid.config.json (${error.code || error.name}).`; return new Map(); }) : new Map();
+    const items = [...catalog.values()].map(({ id, title, price }) => ({ id, title, price }));
+    return json({ openaip: "gate", ready: cfg.ready, network: cfg.network, networkName: NETWORKS[cfg.network]?.name || "unsupported", payTo: cfg.ready ? cfg.payTo : "", items, ...(problem && { problem }) });
   };
 }

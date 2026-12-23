@@ -77,8 +77,8 @@ const rootPkg = JSON.parse(readFileSync(fileURLToPath(at("package.json")), "utf8
 pack("package.json", JSON.stringify({ name: "openaip-server", private: true, type: "module", engines: { node: ">=20" }, dependencies: Object.fromEntries(["@x402/core", "@x402/evm", "viem"].map((k) => [k, rootPkg.dependencies[k]])) }, null, 2) + "\n");
 pack("lib/x402.mjs", readFileSync(fileURLToPath(at("lib/x402.mjs")), "utf8"));
 pack("lib/gate.mjs", readFileSync(fileURLToPath(at("lib/gate.mjs")), "utf8"));
-pack("api/paid/item.mjs", 'import { makeItemHandler } from "../../lib/gate.mjs";\nconst handler = makeItemHandler({ root: process.cwd() });\nexport const GET = handler;\nexport const OPTIONS = handler;\n');
-pack("api/paid/status.mjs", 'import { makeStatusHandler } from "../../lib/gate.mjs";\nexport const GET = makeStatusHandler({ root: process.cwd() });\n');
+pack("api/paid/item.mjs", 'import { fileURLToPath } from "node:url";\nimport { makeItemHandler } from "../../lib/gate.mjs";\n// Naming the files here makes the host upload them with this function.\nexport const files = [new URL("../../paid.config.json", import.meta.url), new URL("../../private/sample.txt", import.meta.url)];\nconst root = fileURLToPath(new URL("../../", import.meta.url));\nconst handler = makeItemHandler({ root });\nexport const GET = handler;\nexport const OPTIONS = handler;\n');
+pack("api/paid/status.mjs", 'import { fileURLToPath } from "node:url";\nimport { makeStatusHandler } from "../../lib/gate.mjs";\n// Naming the files here makes the host upload them with this function.\nexport const files = [new URL("../../paid.config.json", import.meta.url), new URL("../../private/sample.txt", import.meta.url)];\nconst root = fileURLToPath(new URL("../../", import.meta.url));\nexport const GET = makeStatusHandler({ root });\n');
 pack("lib/traffic.js", read("public/js/core/traffic.js"));
 pack("lib/site.mjs", read("lib/site.mjs").replace("../public/js/core/traffic.js", "./traffic.js"));
 pack("api/track.mjs", 'import { makeTrackHandler } from "../lib/site.mjs";\nconst handler = makeTrackHandler();\nexport const POST = handler;\nexport const OPTIONS = handler;\n');
