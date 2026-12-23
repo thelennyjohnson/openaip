@@ -363,7 +363,7 @@ nav .btn{box-shadow:0 3px 0 #062AA3}nav .btn:hover{transform:translateY(-1px)}na
 .demo .ask,.demo .ask .typed{color:#fff!important;-webkit-text-fill-color:#fff}
 .hopring{position:fixed;z-index:59;border:2px solid #0847F7;border-radius:8px;pointer-events:none;animation:hopring .65s ease-out forwards}
 @keyframes hopring{from{opacity:.9;transform:none}to{opacity:0;transform:scale(1.35,1.8)}}
-@media(max-width:430px){header nav{gap:8px}header .acts .btn{padding:7px 9px;font-size:.8rem}header .acts .btn svg.bi:not(.dl){display:none}header .acts .btn svg.dl{width:14px;height:14px;margin-right:4px}header .slotclip.open{margin-right:6px!important}header nav .logo{margin-right:0!important;font-size:.95rem!important}header .logo img{width:28px;height:auto}}
+@media(max-width:430px){header nav{gap:8px;max-width:100%;overflow:hidden}header .acts{min-width:0}header .acts .btn{padding:7px 8px;font-size:.78rem}header .acts .btn svg.bi:not(.dl){display:none}header .acts .btn svg.dl{width:14px;height:14px;margin-right:4px}header .slotclip{flex:0 1 auto;min-width:0}header .slotclip.open{max-width:104px;margin-right:6px!important}header .slotclip.open .btn{width:104px;max-width:104px;box-sizing:border-box}header nav .logo{flex:none;margin-right:0!important;font-size:.95rem!important}header .logo img{width:28px;height:auto}}
 
 /* hero buttons together always match the search box */
 .herosec .hero .actions{width:100%;max-width:540px;flex-wrap:wrap}.herosec .hero .actions .btn{max-width:none;min-width:max-content}
