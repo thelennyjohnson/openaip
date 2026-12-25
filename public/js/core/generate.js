@@ -215,7 +215,7 @@ Rules:
 - Show me each change before you save it, and ask if anything is unclear.
 - Never write an API key or password into any file.
 - NEVER upload the openaip-server/ folder or any of its files to the website: it can hold private documents. It is deployed separately.
-- Page rules: use ONLY the one file that matches my host: middleware.js (Vercel, site root), netlify/edge-functions/openaip.js (Netlify) or cloudflare-worker.js (deploy as a Worker with a route for my domain, if my domain goes through Cloudflare). If none matches, tell me that page rules and AI agent counting will not work. Do not upload the other two.
+- Page rules: use ONLY the one file that matches my host: middleware.js (Vercel, site root), netlify/edge-functions/openaip.js (Netlify) or cloudflare-worker.js (deploy as a Worker with a route for my domain, if my domain goes through Cloudflare). If none matches, tell me that page rules and AI agent counting will not work. Do not upload the other two. If the ZIP has none of these files, my settings do not need page rules, so skip this and do not report it as a problem.
 - Keep the folder structure of the ZIP exactly (openaip/, runtime/, .well-known/).
 
 Steps:
@@ -223,7 +223,7 @@ Steps:
 2. Paste the contents of head-snippet.html inside <head> on every page (or in the shared header or theme).
 3. Add the line from robots-additions.txt to robots.txt.
 4. Apply _headers on Netlify, or set the same response headers on my host.
-5. Open ${report.origin}/openaip/chat.html in a browser to confirm the chat loads, and ${report.origin}/openaip.config.json to confirm the settings file is public.
+5. Confirm in a browser that these are public: ${[`${report.origin}/.well-known/openaip.json`, opts.chat && `${report.origin}/openaip/chat.html (the chat loads)`, opts.config && `${report.origin}/openaip.config.json`].filter(Boolean).join(", ")}. Only check these. A file that is not in the ZIP is not part of my settings.
 6. Tell me what you did and what you could not do. Then I will press "Check install" in the OpenAIP console${opts.consoleUrl ? ` (${opts.consoleUrl})` : ""}.`;
 }
 
@@ -359,7 +359,7 @@ Visitors add their own AI key in the chat's settings. To pay for chat yourself i
     }
   }
   if (chat.enabled && !characterIsEmpty(character)) files["character.json"] = json({ version: 1, ...character });
-  files["INSTALL-WITH-AI.md"] = `# Install OpenAIP with an AI assistant\n\nUnzip this ZIP on your computer. Then paste the text below into an AI assistant that can work with your website files or hosting (for example a coding assistant). Pick your platform in the OpenAIP console to get the matching version.\n\n---\n\n${installPrompt(report, "static")}\n`;
+  files["INSTALL-WITH-AI.md"] = `# Install OpenAIP with an AI assistant\n\nUnzip this ZIP on your computer. Then paste the text below into an AI assistant that can work with your website files or hosting (for example a coding assistant). Pick your platform in the OpenAIP console to get the matching version.\n\n---\n\n${installPrompt(report, "static", { chat: chat.enabled, config: chat.enabled || !!site.stats })}\n`;
   if (needsServer(chat, pay, site)) {
     files["openaip.env.example"] = envExample(report, chat, pay);
     files["INSTALL-SERVER-WITH-AI.md"] = `# Deploy your chat server with an AI assistant\n\nPaste the text below into an AI coding assistant that can run commands.\n\n---\n\n${serverPrompt(report, chat, pay, site)}\n`;

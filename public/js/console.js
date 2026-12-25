@@ -47,7 +47,7 @@ const bundleLink = () => {
 const installOpts = () => {
   const link = bundleLink(), server = needsServer(state.chat, state.pay, state.site);
   const fits = new URL(link).searchParams.get("s").length <= MAX_SETTINGS; // too many rules for a link: fall back to the ZIP
-  return { bundleUrl: fits ? link : "", consoleUrl: location.origin + location.pathname, server, docs: state.site.docs.map((d) => d.name), needsAddress: server && serverBase(state.chat, state.report) === state.report.origin };
+  return { bundleUrl: fits ? link : "", consoleUrl: location.origin + location.pathname, server, chat: state.chat.enabled, config: state.chat.enabled || !!state.site.stats, docs: state.site.docs.map((d) => d.name), needsAddress: server && serverBase(state.chat, state.report) === state.report.origin };
 };
 const files = () => buildFiles(state.report, state.resources, state.rights, state.token, { chat: state.chat, pay: state.pay, character: state.character, site: state.site });
 const table = (head, rows, empty) => rows.length ? `<div class="scroll"><table><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>` : `<p class="muted">${empty}</p>`;
@@ -78,7 +78,7 @@ function adopt(report) {
   };
   state.verified = report.claimToken === state.token || report.claimVerified === true;
   ensure();
-  if (report.install?.widgetScript && report.install?.chatPage) state.setup.check = "done";
+  if (state.chat.enabled ? report.install?.widgetScript && report.install?.chatPage : report.agentManifest) state.setup.check = "done";
   save();
 }
 
@@ -220,10 +220,14 @@ views.Install = () => {
   <h3>Check your install</h3><p class="muted">Press the button after you have installed. We read your live site (public files only).</p>
   <div class="row"><button class="btn" data-do="rescan">Check install</button></div>
   ${ins ? table(["Check", "Status", "If missing"], [
-    row(ins.widgetScript, "Chat code on your home page", "Paste head-snippet.html inside <head>."),
-    row(ins.widgetFile, "Chat button file (openaip/embed.js)", "Upload the openaip/ folder from the ZIP to your site root."),
-    row(ins.chatPage, "Chat panel (openaip/chat.html)", "Upload the openaip/ and runtime/ folders from the ZIP."),
-    row(ins.chatConfig, "Chat settings (openaip.config.json)", "Upload openaip.config.json to your site root."),
+    row(r.agentManifest, "Site file for AI agents (agent-manifest.json)", "Upload agent-manifest.json to your site root."),
+    row(r.robotsLicense, "License line in robots.txt", "Add the line from robots-additions.txt to robots.txt."),
+    ...(state.chat.enabled ? [
+      row(ins.widgetScript, "Chat code on your home page", "Paste head-snippet.html inside <head>."),
+      row(ins.widgetFile, "Chat button file (openaip/embed.js)", "Upload the openaip/ folder from the ZIP to your site root."),
+      row(ins.chatPage, "Chat panel (openaip/chat.html)", "Upload the openaip/ and runtime/ folders from the ZIP."),
+    ] : []),
+    ...(state.chat.enabled || state.site.stats ? [row(ins.chatConfig, "Settings file (openaip.config.json)", "Upload openaip.config.json to your site root.")] : []),
     ...(state.pay.gate ? [row(Boolean(ins.gate?.ok), "Your payment gate is ready", ins.gate ? "Open your server address followed by /api/paid/status in a browser. It shows what is missing." : "Add your server address in the Advanced tab, then check again.")] : []),
     ...(state.chat.whoPays === "owner" ? [row(Boolean(ins.relay?.ok), "Your chat server answers (owner-paid chat)", ins.relay ? "Open your server address followed by /api/v1/models in a browser. It should list your model." : "Add your server address in the Advanced tab, then check again.")] : []),
     ...(paySet() ? [row(ins.payTerms, "Payment terms (.well-known/openaip-pay.json)", "Upload the .well-known folder. Some hosts block it: ask your host.")] : []),
