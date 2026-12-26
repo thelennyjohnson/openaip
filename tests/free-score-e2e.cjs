@@ -11,11 +11,11 @@ await p.route('**/api/scan',async r=>{const body=JSON.parse(r.request().postData
   checks:[{id:'rsl',label:'RSL rights file',ok:false,fix:'Publish license.xml'},{id:'jsonld',label:'Structured data',ok:false,fix:'Add Schema.org'},{id:'robots',label:'robots.txt',ok:true,fix:''}]}})});
 await p.goto('http://127.0.0.1:8097/');await p.waitForTimeout(600);
 await p.fill('#u','https://www.Example.com/some/page');const t0=Date.now();await p.press('#u','Enter');
-await p.waitForURL('**/console.html**',{timeout:8000});await p.waitForSelector('.fix',{timeout:15000});ms=Date.now()-t0;
+await p.waitForURL('**/console.html**',{timeout:8000});await p.waitForSelector('.hello',{timeout:15000});ms=Date.now()-t0;
 console.log('url now',p.url(),'| request seen',sent,'| ms to score',ms);
-console.log('score tile',await p.textContent('.tile strong'),'| fix heading',await p.textContent('.fix h3'));
-console.log('download button works',await Promise.all([p.waitForEvent('download',{timeout:5000}).then(d=>d.suggestedFilename()).catch(()=>'no download'),p.click('.fix [data-do=zip]')]).then(a=>a[0]));
+console.log('score tile',await p.textContent('.tile strong'),'| heading',await p.textContent('.hello h2'));
+await p.click('.hello button');console.log('setup opens',await p.textContent('.page h2'));
 // bot with no proof is refused by the real endpoint
 const bare=await p.evaluate(async()=>{const r=await fetch('/api/scan',{method:'POST',body:JSON.stringify({domain:'example.com'})});return[r.status,(await r.json()).error]}).catch(e=>String(e));
-console.log('errors',errs.slice(0,4));await p.screenshot({path:'/tmp/claude-0/e2e-dash.png'});
+console.log('errors',errs.slice(0,4));await p.screenshot({path:'/tmp/e2e-dash.png'});
 await b.close();srv.kill()})();

@@ -179,7 +179,12 @@ export function makeMcpHandler({ root = process.cwd(), store = defaultStore, fet
     let cfg;
     // owner/access.json is this owner's own list. It is never copied into other people's downloads.
     const load = (file) => readFile(path.join(root, file), "utf8").then(JSON.parse);
-    try { cfg = await load("owner/access.json").catch(() => load("access.json")); if (!cfg.site) throw new Error("empty"); } catch { return fail(-32603, "This server has no content list yet."); }
+    try {
+      // A copy of this repo (for example through "Deploy to Vercel") must not serve our list as its own.
+      const own = await load("owner/access.json").catch(() => null);
+      cfg = own && String(process.env.OPENAIP_ORIGINS || "").split(",").map((o) => o.trim()).includes(own.site) ? own : await load("access.json");
+      if (!cfg.site) throw new Error("empty");
+    } catch { return fail(-32603, "This server has no content list yet."); }
     if (msg.method === "initialize") return reply({ protocolVersion: msg.params?.protocolVersion || "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: `openaip ${new URL(cfg.site).host}`, version: "1.0.0" } });
     if (msg.method === "ping") return reply({});
     if (msg.method === "tools/list") return reply({ tools: TOOLS });

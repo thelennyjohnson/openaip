@@ -1,6 +1,6 @@
 // Turns a scan report and the owner's choices into files the owner can publish anywhere.
 import { accessItems, hasRules, middlewareSource, netlifySource, cloudflareSource, packAccess, unpackAccess } from "./access.js";
-export const DEFAULT_RIGHTS = { search: true, "ai-input": true, "ai-index": true, "ai-train": false, payment: "attribution", amount: "", credit: "", contact: "" };
+export const DEFAULT_RIGHTS = { search: true, "ai-input": true, "ai-index": true, "ai-train": false, payment: "attribution", amount: "", credit: "", contact: "", license: "" };
 
 export const DEFAULT_CHAT = { enabled: true, whoPays: "visitor", brand: "", logo: "", color: "#0847F7", greeting: "", poweredBy: true, position: "right", relayUrl: "", upstream: "openai", model: "" };
 export const UPSTREAMS = {
@@ -52,7 +52,7 @@ export const OPENAIP_URL = "https://openaip.vercel.app/";
 // A logo is an image the owner already hosts: a full https address, or a path on their own site.
 export const validLogo = (v) => typeof v === "string" && v.length <= 300 && (/^https:\/\/[^\s"'<>]+$/.test(v) || /^\/[A-Za-z0-9_\-./]+$/.test(v)) && !v.includes("..") && !v.startsWith("//");
 export function chatConfig(chat) {
-  return { version: 1, enabled: chat.enabled !== false, brand: chat.brand || "", color: /^#[0-9a-f]{6}$/i.test(chat.color || "") ? chat.color : DEFAULT_CHAT.color, greeting: chat.greeting || "", poweredBy: chat.poweredBy !== false, poweredByUrl: OPENAIP_URL, logo: validLogo(chat.logo) ? chat.logo : "", position: chat.position === "left" ? "left" : "right" };
+  return { version: 1, enabled: chat.enabled !== false, brand: chat.brand || "", color: /^#[0-9a-f]{6}$/i.test(chat.color || "") ? chat.color : DEFAULT_CHAT.color, greeting: chat.greeting || "", poweredBy: chat.poweredBy !== false, poweredByUrl: OPENAIP_URL, logo: !chat.logo ? "/favicon.ico" : validLogo(chat.logo) ? chat.logo : "", position: chat.position === "left" ? "left" : "right" };
 }
 
 export const GATE_NETWORKS = { "base-usdc": "eip155:8453", "base-sepolia-usdc": "eip155:84532" }; // the gate supports these two
@@ -127,6 +127,7 @@ Rules:
 - If you cannot run commands, say so and give me click-by-click steps for vercel.com instead.
 
 Steps:
+0. First check whether I already have this server: run npx vercel ls and look for a project called openaip-server, or ask me for its address. If it exists, do not create another one: add only the settings that are missing, redeploy, and give me its address.
 1. Check Node.js 20 or newer is installed (node --version). If not, help me install it.
 2. Inside openaip-server/ run: npm install. Then: npx vercel login. I sign in in the browser and create a free account if I need one.
 3. Run: npx vercel --yes. Name the project openaip-server.
@@ -161,7 +162,14 @@ export function characterText(c) {
 const b64url = (text) => btoa(String.fromCharCode(...new TextEncoder().encode(text))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const unb64url = (str) => new TextDecoder().decode(Uint8Array.from(atob(str.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)));
 export const MAX_SETTINGS = 12000; // keeps the link within common URL limits
-export const encodeSettings = ({ rights, chat, pay, character, site = {} }) => b64url(JSON.stringify({ r: rights, c: chat, p: pay, h: character, a: packAccess(site.access), s: site.stats === true, l: site.logs === true }));
+// Only choices that differ from the defaults ride in the link, so a default setup gives a short link.
+const changed = (value, base) => Object.fromEntries(Object.entries(value || {}).filter(([k, v]) => k in base && JSON.stringify(v) !== JSON.stringify(base[k])));
+export function encodeSettings({ rights, chat, pay, character, site = {} }) {
+  const who = cleanCharacter(character);
+  const all = { r: changed(rights, DEFAULT_RIGHTS), c: changed(chat, DEFAULT_CHAT), p: changed(pay, DEFAULT_PAY), h: characterIsEmpty(who) ? null : who, a: packAccess(site.access), s: site.stats === true, l: site.logs === true };
+  const kept = Object.fromEntries(Object.entries(all).filter(([, v]) => v && (typeof v !== "object" || Object.keys(v).length)));
+  return Object.keys(kept).length ? b64url(JSON.stringify(kept)) : "";
+}
 export function decodeSettings(param) {
   const out = { rights: {}, chat: {}, pay: {}, character: cleanCharacter(null), site: { stats: false, logs: false, entries: [] } };
   if (!param || param.length > MAX_SETTINGS) return out;
@@ -230,7 +238,10 @@ Steps:
 const xml = (s) => String(s).replace(/[<>&"']/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&apos;" }[c]));
 export const slug = (domain) => `${domain.toLowerCase().replace(/^www\./, "").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "")}_guide`.replace(/^(\d)/, "site_$1");
 
+// Public and collective licences, named by address as the RSL standard does it.
+export const LICENCE_URLS = { "cc-by": "https://creativecommons.org/licenses/by/4.0/", "cc-by-sa": "https://creativecommons.org/licenses/by-sa/4.0/", "cc-by-nc": "https://creativecommons.org/licenses/by-nc/4.0/", "cc0": "https://creativecommons.org/publicdomain/zero/1.0/" };
 export function rslDocument(report, rights) {
+  const standard = Object.hasOwn(LICENCE_URLS, rights.license) ? `\n        <standard>${LICENCE_URLS[rights.license]}</standard>\n      ` : "";
   const uses = ["search", "ai-input", "ai-index", "ai-train"];
   const allow = uses.filter((u) => rights[u]);
   const deny = uses.filter((u) => !rights[u]);
@@ -240,7 +251,7 @@ export function rslDocument(report, rights) {
 <rsl xmlns="https://rslstandard.org/rsl">
   <content url="${xml(report.origin)}/">
     <license>
-${allow.length ? `      <permits type="usage">${allow.join(" ")}</permits>\n` : ""}${deny.length ? `      <prohibits type="usage">${deny.join(" ")}</prohibits>\n` : ""}      <payment type="${xml(rights.payment)}">${amount}</payment>
+${allow.length ? `      <permits type="usage">${allow.join(" ")}</permits>\n` : ""}${deny.length ? `      <prohibits type="usage">${deny.join(" ")}</prohibits>\n` : ""}      <payment type="${xml(rights.payment)}">${amount}${standard}</payment>
     </license>${rights.credit ? `\n    <copyright>${xml(rights.credit)}</copyright>` : ""}
   </content>
 </rsl>

@@ -1,10 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OpenAIP console</title><meta name="description" content="Register your website and make it ready for AI agents."><link rel="icon" href="assets/img/logo.png"><link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/console.css"><link rel="stylesheet" href="css/assistant.css"></head>
-<body><header><nav class="wrap" aria-label="Main"><a class="logo" href="index.html"><img src="assets/img/logo.png" alt="" width="32" height="32">OpenAIP</a><span class="acts"><a class="btn alt" href="index.html">Home</a></span></nav></header>
-<main class="wrap" id="app"><noscript>The console needs JavaScript.</noscript></main>
-<section id="assistant" class="assistant wrap" aria-labelledby="assistant-heading">
-<h2 id="assistant-heading">Ask OpenAIP</h2>
-<p>Scan a site, understand the results, set rights or record a use, by chatting.</p>
+<body><header><nav class="wrap" aria-label="Main"><a class="logo" href="index.html"><img src="assets/img/logo.png" alt="" width="32" height="32">OpenAIP</a></nav></header>
+<main id="app"><noscript>The console needs JavaScript.</noscript></main>
+<button type="button" id="ask" aria-controls="assistant" aria-expanded="false" aria-label="Chat with Astro"><img src="assets/img/logo.png" alt=""></button>
+<section id="assistant" class="assistant" hidden aria-labelledby="assistant-heading">
+<div class="assistant-top"><h2 id="assistant-heading">Astro</h2><button type="button" id="assistant-close" aria-label="Close">×</button></div>
 <p class="muted">Your messages and this page's data go to the AI provider you choose in the settings below. You confirm anything that cannot be undone.</p>
 <p id="assistant-status" role="status">Connecting the assistant… If this message stays, it could not load. You can still use the page.</p>
 <div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div>

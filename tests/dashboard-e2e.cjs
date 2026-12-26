@@ -30,7 +30,7 @@ const root = path.join(__dirname, ".."), PORT = 8095, base = `http://127.0.0.1:$
     await p.waitForSelector("text=Countries");
     const text = await p.locator("section[role=tabpanel]").innerText();
     await p.screenshot({ path: "/tmp/analytics.png", fullPage: true });
-    await p.click('button[data-tab="Files"]');
+    await p.click('button[data-tab="Rights"]'); await p.click('button[data-tab="Files"]');
     const [dl] = await Promise.all([p.waitForEvent("download"), p.click('button[data-do="zip"]')]);
     await dl.saveAs("/tmp/site.zip");
     const ok = price === "0.10" && /Nigeria/.test(text) && /United Kingdom/.test(text) && /GPTBot/.test(text) && !errs.length;

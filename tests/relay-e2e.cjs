@@ -11,7 +11,7 @@ p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>m.type()=='error'&&e
 p.on('request',q=>{if(q.url().includes('/api/v1/'))out.push(q.method()+' '+q.url()+' auth='+(q.headers().authorization||'none'))});
 await p.route('**/agent-manifest.json',async r=>{const res=await r.fetch();const m=await res.json();m.llm_router={base_url:'http://127.0.0.1:8099/api/v1',publisher_funded:true,mock:false,byok_router:'https://api.otari.ai/api/v1'};r.fulfill({response:res,json:m})});
 await p.goto('http://127.0.0.1:8099/console.html');await p.waitForFunction(()=>window.__nsweb?.engine,null,{timeout:15000});
-await p.waitForTimeout(1000);console.log('status:',await p.textContent('#assistant-status').catch(()=>'?'));
+await p.click('#ask');await p.waitForTimeout(1000);console.log('status:',await p.textContent('#assistant-status').catch(()=>'?'));
 console.log('keybox visible:',await p.$eval('#ns-key',e=>!!e.offsetParent).catch(()=>'n/a'));
 await p.fill('#ns-input','How ready is my site?');await p.click('.ns-inputbar button:has-text("Send")');
 await p.waitForSelector('text=RELAY REPLY',{timeout:15000}).then(()=>console.log('GOT REPLY')).catch(()=>console.log('NO REPLY'));
