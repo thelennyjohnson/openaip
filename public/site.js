@@ -26,6 +26,12 @@ export class AssistantMount {
    * leave this empty.
    */
   static DIALOGS = {
+    "scan_website": {
+      title: "Scan this website?",
+      sentence: "OpenAIP will send this address to its scanner, and the result replaces the scan on this page.",
+      confirm: "Scan it",
+      decline: "Don't scan",
+    },
     "sign_usage_receipt": {
       title: "Sign this usage receipt?",
       sentence: "A signed record of this reported use will be saved in this browser. No money moves.",
@@ -215,6 +221,7 @@ export class AssistantMount {
    * :return: Details by label, {refusal: reason}, or {} when the action has none.
    */
   static reviewDetails(action, args) {
+    if (action === "scan_website") return { Website: String(args.domain) };
     if (action !== "sign_usage_receipt") return {};
     const check = page.checkReceipt(args);
     return check.ok ? { "Resource": check.title, "Used by": args.agent, "Purpose": args.purpose } : { refusal: check.reason };
