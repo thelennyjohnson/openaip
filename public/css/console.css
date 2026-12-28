@@ -84,7 +84,7 @@ body:not([data-view=Overview]):not([data-view=Start]) #ask{display:none}
 .assistant[hidden]{display:none}
 .assistant.assistant{position:fixed;right:20px;bottom:20px;z-index:30;width:min(420px,calc(100vw - 24px));max-height:min(720px,calc(100vh - 40px));overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px rgba(6,16,43,.28);padding:16px;margin:0;font-size:.9rem}
 .assistant-top{display:flex;justify-content:space-between;align-items:center}.assistant-top h2{font-size:1.1rem;margin:0}#assistant-close{font-size:1.5rem;background:none;border:0;cursor:pointer;color:var(--muted)}
-.assistant .assistant-panels{grid-template-columns:1fr}.assistant #agent-app.ns-composed-app [data-ns-slot="chat"]{height:340px}
+.assistant .assistant-panels{grid-template-columns:1fr}.assistant #agent-app.ns-composed-app [data-ns-slot="chat"]{height:480px}.assistant #agent-app .ns-chat{height:100%;min-height:0}
 @media(max-width:760px){.shell{display:block}.side-nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px}
 .side-foot{display:none}.side-nav .site{justify-content:center}.side-nav nav{flex-direction:row;overflow-x:auto}.side-nav nav button{flex-direction:column;gap:2px;font-size:.75rem;padding:6px 10px}
 .page{padding:16px 14px 100px}.progress span{display:none}.progress .now span{display:block}}
