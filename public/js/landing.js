@@ -1,7 +1,7 @@
 
 (()=>{const head=document.querySelector('header'),src=document.getElementById('signup'),slot=document.getElementById('slotclip'),btn=document.getElementById('navsignup'),login=document.getElementById('login');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let docked=false,w=0,fly=null,raf=0,cur=null,first=true;btn.tabIndex=-1;
-const size=()=>{const c=btn.cloneNode(true);c.removeAttribute('id');c.style.cssText='position:absolute;visibility:hidden;width:auto;transform:none;opacity:1';slot.append(c);w=Math.ceil(c.getBoundingClientRect().width);c.remove();slot.style.setProperty('--w',w+'px')};
+const size=()=>{const c=btn.cloneNode(true);c.removeAttribute('id');c.style.cssText='position:absolute;visibility:hidden;display:inline-flex;width:max-content;max-width:none;transform:none;opacity:1;white-space:nowrap';btn.closest('.acts').append(c);w=Math.ceil(c.getBoundingClientRect().width);c.remove();slot.style.setProperty('--w',w+'px')};
 const R=e=>{const r=e.getBoundingClientRect();return{x:r.left,y:r.top,w:r.width,h:r.height}};
 const target=()=>{const l=R(login);return{x:l.x-10-w,y:l.y,w:w,h:l.h}};
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;

@@ -207,8 +207,9 @@ footer .legal{flex-basis:100%;border-top:1px solid #27386F;padding-top:22px;font
 .slotclip .btn{position:absolute;right:30px;top:8px;bottom:8px;display:flex;align-items:center;white-space:nowrap;transform:translateX(120px) scale(.94);opacity:0;transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .5s}
 .slotclip.open .btn{transform:none;opacity:1}
 nav .logo{margin-right:36px}.acts{margin-left:auto}
-@media(max-width:1000px){nav a:not(.logo):not(.btn){display:none}nav .logo{margin-right:0}}
+@media(max-width:1100px){nav a:not(.logo):not(.btn){display:none}nav .logo{margin-right:0}}
 @media(max-width:360px){nav .logo{font-size:0!important;gap:0!important}nav .logo img{width:40px;height:auto}}
+@media(max-width:360px){.acts{gap:6px}.acts .btn{padding-inline:8px}.acts .slotclip.open{width:105px!important;max-width:none!important;flex:0 0 105px;margin-right:6px!important}.acts #login{font-size:0!important;padding-inline:10px!important}}
 /* 2.5D buttons */
 .btn{box-shadow:0 4px 0 #062AA3,0 12px 20px -10px #0847F7AA;transition:transform .12s,box-shadow .12s,background .15s}
 .btn:hover{background:#0B4DFF;transform:translateY(-2px);box-shadow:0 6px 0 #062AA3,0 16px 24px -10px #0847F7BB}
@@ -363,7 +364,7 @@ nav .btn{box-shadow:0 3px 0 #062AA3}nav .btn:hover{transform:translateY(-1px)}na
 .demo .ask,.demo .ask .typed{color:#fff!important;-webkit-text-fill-color:#fff}
 .hopring{position:fixed;z-index:59;border:2px solid #0847F7;border-radius:8px;pointer-events:none;animation:hopring .65s ease-out forwards}
 @keyframes hopring{from{opacity:.9;transform:none}to{opacity:0;transform:scale(1.35,1.8)}}
-@media(max-width:430px){header nav{gap:8px;max-width:100%;overflow:hidden}header .acts{min-width:0}header .acts .btn{padding:7px 8px;font-size:.78rem}header .acts .btn svg.bi:not(.dl){display:none}header .acts .btn svg.dl{width:14px;height:14px;margin-right:4px}header .slotclip{flex:0 1 auto;min-width:0}header .slotclip.open{max-width:104px;margin-right:6px!important}header .slotclip.open .btn{width:104px;max-width:104px;box-sizing:border-box}header nav .logo{flex:none;margin-right:0!important;font-size:.95rem!important}header .logo img{width:28px;height:auto}}
+@media(max-width:430px){header nav{gap:8px;max-width:100%;overflow:hidden}header .acts{min-width:0}header .acts .btn{padding:7px 8px;font-size:.78rem}header .acts .btn svg.bi:not(.dl){display:none}header .acts .btn svg.dl{width:14px;height:14px;margin-right:4px}header .slotclip{flex:0 0 105px;min-width:105px}header .slotclip.open{width:105px!important;max-width:105px;margin-right:6px!important}header .slotclip.open .btn{width:105px;max-width:105px;box-sizing:border-box}header nav .logo{flex:none;margin-right:0!important;font-size:.95rem!important}header .logo img{width:28px;height:auto}}
 
 /* hero buttons together always match the search box */
 .herosec .hero .actions{width:100%;max-width:540px;flex-wrap:wrap}.herosec .hero .actions .btn{max-width:none;min-width:max-content}
@@ -379,3 +380,10 @@ header nav .logo img{height:auto;aspect-ratio:1}
 /* labels and icons stay centred in every button */
 .btn:not(.fly){display:inline-flex;align-items:center;justify-content:center;text-align:center}
 .btn svg.bi,.btn svg.bit,.acts .btn svg.bi{vertical-align:0;flex:none}
+
+@media(max-width:1100px){
+ header nav>a:not(.logo):not(.btn){display:none}
+ header nav{gap:12px}
+ header nav .logo{margin-right:0}
+ header .acts{margin-left:auto}
+}
